@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine's Day Proposal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            color: #5a3d5c;
+            overflow-x: hidden;
+            cursor: default;
+        }
+        
+        /* Intro Screen Styles */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            cursor: pointer;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .intro-screen.hidden {
+            opacity: 0;
+            transform: translateY(-20px);
+            pointer-events: none;
+        }
+
+        /* Bow instead of beating heart */
+        .intro-bow {
+            width: 220px;
+            height: 220px;
+            margin-bottom: 40px;
+            background-image: url('PUT_YOUR_BOW_IMAGE_URL_HERE');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: float-bow 3s infinite ease-in-out;
+        }
+
+        @keyframes float-bow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .intro-text {
+            text-align: center;
+            color: #ff6b8b;
+        }
+        
+        .intro-title {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .intro-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #7a5b7e;
+        }
+        
+        .intro-instruction {
+            font-size: 1.3rem;
+            color: #ff6b8b;
+            font-style: italic;
+            animation: bounce 2s infinite;
+            margin-top: 20px;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .intro-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .intro-floating-heart {
+            position: absolute;
+            color: #ff6b8b;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: intro-float 8s infinite linear;
+        }
+        
+        @keyframes intro-float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Main Content Styles (hidden initially) */
+        .main-content {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .main-content.active {
+            display: flex;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b8b;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            color: #ff6b8b;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #7a5b7e;
+        }
+        
+        .question-container {
+            background-color: rgba(255, 235, 238, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+            border: 2px dashed #ff9eb5;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        
+        .question-container.active {
+            background-color: rgba(255, 240, 245, 0.95);
+            border: 2px solid #ff6b8b;
+            transform: scale(1.02);
+        }
+        
+        .question {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #d45d79;
+            min-height: 60px;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            transform: scale(1.1);
+        }
+        
+        .checkbox-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .yes-checkbox {
+            background: linear-gradient(145deg, #a8e6cf, #8dd7a4);
+            color: #1a6b3c;
+        }
+        
+        .no-checkbox {
+            background: linear-gradient(145deg, #ffaaa5, #ff8b94);
+            color: #c62828;
+        }
+        
+        .checkbox-container.selected {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+        
+        .checkbox-container.unselected {
+            opacity: 0.5;
+            transform: scale(1);
+        }
+        
+        /* Illuminating effect for YES checkboxes */
+        .yes-checkbox.illuminating {
+            animation: illuminate 1.5s infinite alternate;
+            box-shadow: 0 0 20px #a8e6cf, 0 0 30px #8dd7a4;
+        }
+        
+        @keyframes illuminate {
+            0% { box-shadow: 0 0 10px #a8e6cf, 0 0 15px #8dd7a4; }
+            100% { box-shadow: 0 0 25px #a8e6cf, 0 0 35px #8dd7a4, 0 0 45px #8dd7a4; }
+        }
+        
+        .option-label {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .yes-label {
+            color: #1a6b3c;
+        }
+        
+        .no-label {
+            color: #c62828;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .message {
+            background-color: #ffefef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            font-size: 1.4rem;
+            color: #d45d79;
+            border-left: 5px solid #ff6b8b;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Sticker on question screen */
+        .question-sticker {
+            max-width: 180px;
+            max-height: 180px;
+            margin: 15px auto;
+            display: block;
+            border-radius: 10px;
+        }
+        
+        /* Big sticker container */
+        .big-sticker-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .big-sticker-container.active {
+            display: flex;
+        }
+        
+        .big-sticker {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: float-sticker 3s infinite ease-in-out;
+        }
+        
+        @keyframes float-sticker {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+        
+        .close-big-sticker {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: #ff6b8b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-big-sticker:hover {
+            transform: scale(1.1);
+            background: #ff5577;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-style: italic;
+            color: #7a5b7e;
+            font-size: 1rem;
+        }
+        
+        .socky-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30,20 Q50,5 70,20 L80,70 Q70,85 50,85 Q30,85 20,70 Z" fill="%23ff9eb5"/><rect x="35" y="30" width="30" height="40" rx="5" fill="%23ff6b8b"/><circle cx="40" y="50" r="5" fill="%23fff"/><circle cx="60" y="50" r="5" fill="%23fff"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+        
+        .celebrate {
+            font-size: 3rem;
+            color: #ff6b8b;
+            animation: bounce 1s infinite alternate;
+            margin-bottom: 20px;
+        }
+        
+        /* Heart explosion animation */
+        .heart-explosion {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .explosion-heart {
+            position: absolute;
+            color: #ff6b8b;
+            font-size: 40px;
+            opacity: 0;
+        }
+        
+        /* Envelope styles */
+        .envelope-container {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 10000;
+            cursor: pointer;
+            display: none;
+        }
+        
+        .envelope {
+            width: 80px;
+            height: 60px;
+            background: #ff9eb5;
+            position: relative;
+            border-radius: 10px 10px 5px 5px;
+            animation: float-envelope 3s infinite ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Envelope illuminating effect */
+        .envelope.illuminating {
+            animation: illuminate-envelope 1.5s infinite alternate, float-envelope 3s infinite ease-in-out;
+            box-shadow: 0 0 20px #ff6b8b, 0 0 30px #ff6b8b;
+        }
+        
+        @keyframes float-envelope {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        @keyframes illuminate-envelope {
+            0% { 
+                box-shadow: 0 0 10px #ff6b8b, 0 0 20px #ff6b8b; 
+                filter: brightness(1);
+            }
+            100% { 
+                box-shadow: 0 0 25px #ff6b8b, 0 0 40px #ff6b8b, 0 0 60px #ff6b8b; 
+                filter: brightness(1.3);
+            }
+        }
+        
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 25px solid #ff6b8b;
+            z-index: 2;
+        }
+        
+        .envelope:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ff6b8b;
+            border-radius: 10px 10px 5px 5px;
+            z-index: 1;
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            background: #ff6b8b;
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            z-index: 3;
+        }
+        
+        .letter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 90%;
+            max-width: 600px;
+            background: #fff9fb;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            border: 3px solid #ff9eb5;
+            transition: transform 0.8s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .letter.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .letter-content {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #5a3d5c;
+            text-align: left;
+            white-space: pre-wrap;
+        }
+        
+        .letter-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b8b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.show {
+            display: block;
+        }
+
+        /* Restart button */
+        .restart-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 14px;
+            border-radius: 50px;
+            border: none;
+            background: #ff6b8b;
+            color: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            z-index: 2;
+        }
+
+        .restart-button:hover {
+            transform: scale(1.05);
+            background: #ff5577;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+        }
+        
+        @media (max-width: 600px) {
+            .intro-title {
+                font-size: 2.5rem;
+            }
+            
+            .intro-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+            }
+            
+            .options {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .envelope-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .envelope {
+                width: 60px;
+                height: 45px;
+            }
+            
+            .envelope:before {
+                border-left: 30px solid transparent;
+                border-right: 30px solid transparent;
+                border-bottom: 20px solid #ff6b8b;
+                top: -20px;
+            }
+            
+            .letter {
+                padding: 20px;
+                width: 95%;
+            }
+            
+            .letter-content {
+                font-size: 1rem;
+            }
+            
+            .big-sticker {
+                max-width: 95%;
+                max-height: 70vh;
+            }
+            
+            .close-big-sticker {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .question-sticker {
+                max-width: 150px;
+                max-height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Screen -->
+    <div class="intro-screen" id="introScreen">
+        <div class="intro-bow" id="introBow"></div>
+        <div class="intro-text">
+            <h1 class="intro-title">Dee 💖</h1>
+            <p class="intro-subtitle">🌸🌹🌸</p>
+        </div>
+        <div class="intro-hearts" id="introHearts"></div>
+    </div>
+    
+    <!-- Main Content (hidden initially) -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <div class="hearts-container" id="heartsContainer"></div>
+            
+            <div class="content">
+                <button class="restart-button" onclick="restartExperience()">
+                    <i class="fas fa-rotate-right"></i>
+                </button>
+
+                <h1>My Valentine's Day Proposal</h1>
+                <p class="subtitle">A special question for my special someone (Dee) ❤️😉</p>
+                
+                <div class="question-container active" id="firstQuestion">
+                    <div class="question">Will you be my Lovely Cute Girlfriend?</div>
+                    <!-- Sticker is part of the question screen -->
+                    <img id="sticker1" class="question-sticker" src="https://i.postimg.cc/tJ4H3jW7/sticker-1.jpg" alt="">
+                    <div class="options">
+                        <div class="option" onclick="selectFirstOption('yes')">
+                            <div class="checkbox-container yes-checkbox unselected illuminating" id="firstYes">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="option-label yes-label">YES!</div>
+                        </div>
+                        
+                        <div class="option" onclick="selectFirstOption('no')">
+                            <div class="checkbox-container no-checkbox unselected" id="firstNo">
+                                <i class="fas fa-times"></i>
+                            </div>
+                            <div class="option-label no-label">No</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question-container hidden" id="secondQuestion">
+                    <div class="socky-image"></div>
+                    <div class="question">Will you be my Socky Valentine then?</div>
+                    <div class="options">
+                        <div class="option" onclick="selectSecondOption('yes')">
+                            <div class="checkbox-container yes-checkbox unselected illuminating" id="secondYes">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="option-label yes-label">YES!</div>
+                        </div>
+                        
+                        <div class="option" onclick="selectSecondOption('no')">
+                            <div class="checkbox-container no-checkbox unselected" id="secondNo">
+                                <i class="fas fa-times"></i>
+                            </div>
+                            <div class="option-label no-label">No</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="message hidden" id="message">
+                    <div class="celebrate" id="celebrationIcon">🎉</div>
+                    <p id="messageText"></p>
+                </div>
+                
+                <div class="footer">
+                    Made with ❤️ for my favourite boobs😳
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Big sticker screen for second sticker -->
+    <div class="big-sticker-container" id="bigStickerContainer">
+        <img id="sticker2" class="big-sticker" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2ptb2R0NGg4YWlqdWNscDFobjI4YW81dndodnJibTVwYW5ybnR2cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Zz5tj9UeKSqlrlEbmO/giphy.gif" alt="">
+        <button class="close-big-sticker" onclick="closeBigSticker()">Close</button>
+    </div>
+    
+    <!-- Floating envelope -->
+    <div class="envelope-container" id="envelopeContainer">
+        <div class="envelope illuminating">
+            <div class="envelope-flap"></div>
+        </div>
+    </div>
+    
+    <!-- Letter overlay -->
+    <div class="overlay" id="overlay"></div>
+    <div class="letter" id="letter">
+        <button class="letter-close" onclick="closeLetter()">×</button>
+        <div class="letter-content" id="letterContent"></div>
+    </div>
+
+    <script>
+        // Intro hearts
+        function createIntroHearts() {
+            const introHearts = document.getElementById('introHearts');
+            introHearts.innerHTML = '';
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('intro-floating-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 20 + 20}px`;
+                heart.style.animationDuration = `${Math.random() * 6 + 4}s`;
+                heart.style.animationDelay = `${Math.random() * 2}s`;
+                
+                introHearts.appendChild(heart);
+            }
+        }
+        
+        // Intro screen click handler
+        function setupIntroScreen() {
+            const introScreen = document.getElementById('introScreen');
+            const mainContent = document.getElementById('mainContent');
+            
+            introScreen.addEventListener('click', function() {
+                // Add fade-out animation
+                introScreen.classList.add('hidden');
+                
+                // Show main content after a delay
+                setTimeout(() => {
+                    mainContent.classList.add('active');
+                    // Start the main animations
+                    createHearts();
+                    setupEnvelope();
+                    
+                    // Set empty alt text for stickers
+                    document.getElementById('sticker1').alt = '';
+                    document.getElementById('sticker2').alt = '';
+                }, 1000);
+            });
+            
+            // Also allow Enter key to start
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' && !introScreen.classList.contains('hidden')) {
+                    introScreen.click();
+                }
+            });
+        }
+        
+        // Create floating hearts for main content
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            heartsContainer.innerHTML = '';
+            const heartCount = 30;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 18 + 18}px`;
+                heart.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                heart.style.animationDelay = `${Math.random() * 2}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        let firstAnswer = null;
+
+        function selectFirstOption(answer) {
+            firstAnswer = answer;
+            
+            // Reset all checkboxes in first question
+            document.getElementById('firstYes').classList.remove('selected');
+            document.getElementById('firstYes').classList.add('unselected');
+            document.getElementById('firstNo').classList.remove('selected');
+            document.getElementById('firstNo').classList.add('unselected');
+            
+            // The twist: if she clicks "no", it automatically checks "yes"
+            if (answer === 'no') {
+                // Show "no" as selected briefly
+                document.getElementById('firstNo').classList.remove('unselected');
+                document.getElementById('firstNo').classList.add('selected');
+                
+                // After a brief delay, switch to "yes"
+                setTimeout(() => {
+                    document.getElementById('firstNo').classList.remove('selected');
+                    document.getElementById('firstNo').classList.add('unselected');
+                    
+                    document.getElementById('firstYes').classList.remove('unselected');
+                    document.getElementById('firstYes').classList.add('selected');
+                    
+                    // Show the message
+                    showMessage("Yes! means No, No means Yes! Bhangu!😉", "😜" );
+                }, 800);
+            } else {
+                // If she clicks "yes" normally
+                document.getElementById('firstYes').classList.remove('unselected');
+                document.getElementById('firstYes').classList.add('selected');
+                
+                // Wait 3 seconds, then trigger heart explosion and show second question
+                setTimeout(() => {
+                    // Create heart explosion
+                    createHeartExplosion();
+                    
+                    // After explosion, show second question
+                    setTimeout(() => {
+                        document.getElementById('firstQuestion').classList.remove('active');
+                        setTimeout(() => {
+                            document.getElementById('firstQuestion').classList.add('hidden');
+                            document.getElementById('secondQuestion').classList.remove('hidden');
+                            setTimeout(() => {
+                                document.getElementById('secondQuestion').classList.add('active');
+                            }, 10);
+                        }, 500);
+                    }, 1000);
+                }, 3000);
+            }
+        }
+        
+        function selectSecondOption(answer) {
+            // Reset all checkboxes in second question
+            document.getElementById('secondYes').classList.remove('selected');
+            document.getElementById('secondYes').classList.add('unselected');
+            document.getElementById('secondNo').classList.remove('selected');
+            document.getElementById('secondNo').classList.add('unselected');
+            
+            // The twist: if they click "no", it automatically checks "yes"
+            if (answer === 'no') {
+                // First show "no" as selected briefly
+                document.getElementById('secondNo').classList.remove('unselected');
+                document.getElementById('secondNo').classList.add('selected');
+                
+                // After a brief delay, switch to "yes" and show the funny message
+                setTimeout(() => {
+                    document.getElementById('secondNo').classList.remove('selected');
+                    document.getElementById('secondNo').classList.add('unselected');
+                    
+                    document.getElementById('secondYes').classList.remove('unselected');
+                    document.getElementById('secondYes').classList.add('selected');
+                    
+                    // Show the "damn" message (but NO sticker for "no")
+                    showMessage("Damn! Hope you say yes next year! But for now, YES it is! ❤️", "😜");
+                    
+                    // Show envelope after answering second question
+                    setTimeout(() => {
+                        document.getElementById('envelopeContainer').style.display = 'block';
+                    }, 2000);
+                }, 800);
+            } else {
+                // If they click "yes" normally
+                document.getElementById('secondYes').classList.remove('unselected');
+                document.getElementById('secondYes').classList.add('selected');
+                
+                // Hide the second question
+                document.getElementById('secondQuestion').classList.remove('active');
+                setTimeout(() => {
+                    document.getElementById('secondQuestion').classList.add('hidden');
+                }, 500);
+                
+                // Show big sticker screen
+                document.getElementById('bigStickerContainer').classList.add('active');
+                
+                // Show envelope after answering second question (visible even with big sticker)
+                setTimeout(() => {
+                    document.getElementById('envelopeContainer').style.display = 'block';
+                }, 2000);
+            }
+        }
+        
+        function closeBigSticker() {
+            document.getElementById('bigStickerContainer').classList.remove('active');
+        }
+        
+        function showMessage(text, icon) {
+            const messageElement = document.getElementById('message');
+            const messageText = document.getElementById('messageText');
+            const celebrationIcon = document.getElementById('celebrationIcon');
+            
+            messageText.textContent = text;
+            celebrationIcon.textContent = icon;
+            
+            // Show message
+            messageElement.classList.remove('hidden');
+            setTimeout(() => {
+                messageElement.classList.add('show');
+            }, 10);
+            
+            // Add more celebration hearts
+            addCelebrationHearts();
+        }
+        
+        function addCelebrationHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            for (let i = 0; i < 400; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.fontSize = `${Math.random() * 22 + 22}px`;
+                    heart.style.animationDuration = `${Math.random() * 3 + 3}s`;
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, 4000);
+                }, i * 200);
+            }
+        }
+        
+        // Heart explosion animation
+        function createHeartExplosion() {
+            const firstQuestion = document.getElementById('firstQuestion');
+            const explosionContainer = document.createElement('div');
+            explosionContainer.className = 'heart-explosion';
+            firstQuestion.appendChild(explosionContainer);
+            
+            // Create exploding hearts
+            for (let i = 0; i < 1000; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'explosion-heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${50 + (Math.random() - 0.5) * 100}%`;
+                    heart.style.top = `${50 + (Math.random() - 0.5) * 100}%`;
+                    
+                    // Random size
+                    const size = Math.random() * 30 + 20;
+                    heart.style.fontSize = `${size}px`;
+                    
+                    explosionContainer.appendChild(heart);
+                    
+                    // Animate the heart
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 100 + Math.random() * 100;
+                    const duration = 0.8 + Math.random() * 0.4;
+                    
+                    heart.animate([
+                        { opacity: 0, transform: 'scale(0) rotate(0deg)' },
+                        { opacity: 1, transform: 'scale(1) rotate(0deg)' },
+                        { 
+                            opacity: 0, 
+                            transform: `scale(0) translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) rotate(360deg)` 
+                        }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                    });
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, duration * 1000);
+                }, i * 30);
+            }
+            
+            // Remove explosion container after animation
+            setTimeout(() => {
+                if (explosionContainer.parentNode) {
+                    explosionContainer.remove();
+                }
+            }, 4000);
+        }
+        
+        // Letter typewriter functionality
+        const letterText = 
+`The first valentine's day of many that I can't think I'd spend with anyone besides you, nana. From this moment on, I promise to stand by you, to choose you every day, and to never walk away when things get tough.
+
+I'm not going anywhere—I want to grow with you, laugh with you, and build a life where you always feel safe, loved, and cherished. I'll try every day to make you happy, to protect your heart, and to remind you how special you are to me.
+
+You're my choice, my comfort, my forever, and I'll hold you close and treasure you for the rest of my life 💖.`;
+
+        let letterIndex = 0;
+        let letterTyping = false;
+        let letterTyped = false;
+
+        function typeLetter() {
+            const letterContent = document.getElementById('letterContent');
+            letterContent.textContent = '';
+            letterIndex = 0;
+            letterTyping = true;
+
+            const speed = 35; // ms per character
+
+            function typeNext() {
+                if (letterIndex < letterText.length) {
+                    letterContent.textContent += letterText.charAt(letterIndex);
+                    letterIndex++;
+                    setTimeout(typeNext, speed);
+                } else {
+                    letterTyping = false;
+                    letterTyped = true;
+                }
+            }
+
+            typeNext();
+        }
+
+        function openLetter() {
+            const letter = document.getElementById('letter');
+            const overlay = document.getElementById('overlay');
+            const letterContent = document.getElementById('letterContent');
+
+            overlay.classList.add('show');
+            letter.classList.add('show');
+
+            if (!letterTyped && !letterTyping) {
+                typeLetter();
+            } else if (letterTyped) {
+                // Ensure full text is visible on re-open
+                letterContent.textContent = letterText;
+            }
+        }
+        
+        // Envelope and letter functionality
+        function setupEnvelope() {
+            const envelopeContainer = document.getElementById('envelopeContainer');
+            envelopeContainer.addEventListener('click', () => {
+                openLetter();
+            });
+        }
+        
+        function closeLetter() {
+            const letter = document.getElementById('letter');
+            const overlay = document.getElementById('overlay');
+            
+            letter.classList.remove('show');
+            overlay.classList.remove('show');
+        }
+
+        // Restart functionality
+        function restartExperience() {
+            const introScreen = document.getElementById('introScreen');
+            const mainContent = document.getElementById('mainContent');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const introHearts = document.getElementById('introHearts');
+            const firstQuestion = document.getElementById('firstQuestion');
+            const secondQuestion = document.getElementById('secondQuestion');
+            const messageElement = document.getElementById('message');
+            const envelopeContainer = document.getElementById('envelopeContainer');
+            const bigStickerContainer = document.getElementById('bigStickerContainer');
+            const letter = document.getElementById('letter');
+            const overlay = document.getElementById('overlay');
+            const letterContent = document.getElementById('letterContent');
+
+            // Reset visibility
+            introScreen.classList.remove('hidden');
+            mainContent.classList.remove('active');
+
+            // Reset questions
+            firstQuestion.classList.remove('hidden');
+            firstQuestion.classList.add('active');
+            secondQuestion.classList.add('hidden');
+            secondQuestion.classList.remove('active');
+
+            // Reset checkboxes
+            ['firstYes','firstNo','secondYes','secondNo'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('selected');
+                el.classList.add('unselected');
+            });
+
+            // Hide message
+            messageElement.classList.add('hidden');
+            messageElement.classList.remove('show');
+            document.getElementById('messageText').textContent = '';
+
+            // Clear hearts
+            heartsContainer.innerHTML = '';
+            introHearts.innerHTML = '';
+
+            // Hide envelope and big sticker
+            envelopeContainer.style.display = 'none';
+            bigStickerContainer.classList.remove('active');
+
+            // Close letter and overlay
+            letter.classList.remove('show');
+            overlay.classList.remove('show');
+            letterContent.textContent = '';
+            letterIndex = 0;
+            letterTyping = false;
+            letterTyped = false;
+
+            firstAnswer = null;
+
+            // Recreate intro hearts
+            createIntroHearts();
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start with intro screen
+            createIntroHearts();
+            setupIntroScreen();
+        });
+    </script>
+</body>
+</html>
